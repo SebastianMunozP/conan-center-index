@@ -1,0 +1,59 @@
+--- a/src/librealsense-exception.h
++++ b/src/librealsense-exception.h
+@@ -10,6 +10,7 @@
+ #include <exception>
+ #include <string>
+ 
++#include <cstring>
+ 
+ namespace librealsense {
+ 
+--- a/src/platform/platform-utils.cpp
++++ b/src/platform/platform-utils.cpp
+@@ -7,6 +7,7 @@
+ #include "hid-device-info.h"
+ #include <src/librealsense-exception.h>
+ 
++#include <algorithm>
+ 
+ namespace librealsense {
+ namespace platform {
+--- a/src/types.cpp
++++ b/src/types.cpp
+@@ -6,6 +6,7 @@
+ #include "librealsense-exception.h"
+ #include <librealsense2/hpp/rs_processing.hpp>
+ #include <ostream>
++#include <cmath>
+ 
+ 
+ std::ostream & operator<<( std::ostream & out, rs2_extrinsics const & e )
+--- a/third-party/rsutils/src/control-c-handler.cpp
++++ b/third-party/rsutils/src/control-c-handler.cpp
+@@ -6,6 +6,7 @@
+ 
+ #include <signal.h>
+ #include <atomic>
++#include <stdexcept>
+ 
+ 
+ namespace rsutils {
+--- a/third-party/rsutils/src/network-adapter-watcher.cpp
++++ b/third-party/rsutils/src/network-adapter-watcher.cpp
+@@ -7,4 +7,6 @@
+ #include <rsutils/easylogging/easyloggingpp.h>
+ 
++#include <cstring>
++
+ #if ! defined( __APPLE__ ) && ! defined( __ANDROID__ )
+ #ifdef _WIN32
+--- a/third-party/rsutils/src/special-folder.cpp
++++ b/third-party/rsutils/src/special-folder.cpp
+@@ -19,6 +19,7 @@
+ 
+ #endif
+ 
++#include <stdexcept>
+ 
+ namespace rsutils {
+ namespace os {

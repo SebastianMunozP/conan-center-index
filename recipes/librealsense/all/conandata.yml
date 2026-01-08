@@ -1,4 +1,11 @@
 sources:
+  "2.57.0+viam":
+    source:
+      url: "https://github.com/IntelRealSense/librealsense/archive/67d20df877e9a049332ba4e104ba307f6e8b93e6.tar.gz"
+      sha256: "62bf5428eeb310c4f017c02d6e7f018d96c412a5f7aef4ab203ffd23e0713b81"
+    firmware:
+      - url: "https://librealsense.intel.com/Releases/RS4xx/FW/D4XX_FW_Image-5.17.0.10.bin"
+        sha256: "a7e10cf7b011929df2bfc6347d87471372621cc937c96cb529c3846f26b60f1c"
   "2.56.5":
     source:
       url: "https://github.com/IntelRealSense/librealsense/archive/refs/tags/v2.56.5.tar.gz"
@@ -22,6 +29,11 @@ sources:
       - url: "https://librealsense.intel.com/Releases/L5xx/FW/L53X_FW_Image-3.5.5.1.bin"
         sha256: "b837b2cff2b270b89eed3c0b212ab4108389a20b6e07c19dd5957918ff9ce7e0"
 patches:
+  "2.57.0+viam":
+    - patch_file: "patches/2.57.0+viam-0001-fix-cmake.patch"
+    - patch_file: "patches/2.57.0+viam-0002-fix-missing-includes.patch"
+    - patch_file: "patches/2.57.0+viam-0003-unvendor-deps.patch"
+    - patch_file: "patches/2.57.0+viam-0004-unvendor-deps-rsutils.patch"
   "2.56.5":
     - patch_file: "patches/2.56.5-0001-fix-cmake.patch"
     - patch_file: "patches/2.56.5-0002-fix-avx-check.patch"

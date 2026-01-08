@@ -1,0 +1,11 @@
+--- a/third-party/rsutils/CMakeLists.txt
++++ b/third-party/rsutils/CMakeLists.txt
+@@ -6,5 +6,5 @@
+ add_library( ${PROJECT_NAME} STATIC "" )
+-# We cannot directly interface with nlohmann_json (doesn't work on bionic)
+-#target_link_libraries( ${PROJECT_NAME} PUBLIC nlohmann_json )
++find_package(nlohmann_json CONFIG REQUIRED)
++target_link_libraries( ${PROJECT_NAME} PUBLIC nlohmann_json::nlohmann_json)
+ target_compile_features( ${PROJECT_NAME} PUBLIC cxx_std_14 )
+ set_target_properties( ${PROJECT_NAME} PROPERTIES FOLDER Library )
+

@@ -26,12 +26,14 @@ class LibrealsenseConan(ConanFile):
         "fPIC": [True, False],
         "tools": [True, False],
         "rsusb_backend": [True, False],
+        "with_ros_bag": [True, False],
     }
     default_options = {
         "shared": False,
         "fPIC": True,
         "tools": True,
         "rsusb_backend": True, # TODO: change to False when CI gets MSVC ATL support
+        "with_ros_bag": False,
     }
 
     def export_sources(self):
@@ -40,8 +42,6 @@ class LibrealsenseConan(ConanFile):
     def config_options(self):
         if self.settings.os == "Windows":
             del self.options.fPIC
-        else:
-            del self.options.rsusb_backend
 
     def configure(self):
         if self.options.shared:
@@ -73,7 +73,7 @@ class LibrealsenseConan(ConanFile):
         tc = CMakeToolchain(self)
         tc.variables["CHECK_FOR_UPDATES"] = False
         tc.variables["BUILD_WITH_STATIC_CRT"] = False
-        tc.variables["BUILD_EASYLOGGINGPP"] = False
+        tc.variables["BUILD_EASYLOGGINGPP"] = True
         tc.variables["BUILD_TOOLS"] = self.options.tools
         tc.variables["BUILD_EXAMPLES"] = False
         tc.variables["BUILD_GLSL_EXTENSIONS"] = False
@@ -97,8 +97,8 @@ class LibrealsenseConan(ConanFile):
         tc.variables["BUILD_CSHARP_BINDINGS"] = False
         tc.variables["BUILD_OPENNI2_BINDINGS"] = False
         tc.variables["BUILD_CV_KINFU_EXAMPLE"] = False
-        if self.settings.os == "Windows":
-            tc.variables["FORCE_RSUSB_BACKEND"] = self.options.rsusb_backend
+        tc.variables["BUILD_WITH_ROS_BAG"] = self.options.with_ros_bag
+        tc.variables["FORCE_RSUSB_BACKEND"] = self.options.rsusb_backend
         if Version(self.version) < "2.56.5":
             tc.cache_variables["CMAKE_POLICY_VERSION_MINIMUM"] = "3.5"
         else:

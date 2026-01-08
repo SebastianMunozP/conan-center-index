@@ -1,4 +1,6 @@
 versions:
+  "2.57.0+viam":
+    folder: all
   "2.56.5":
     folder: all
   "2.53.1":
