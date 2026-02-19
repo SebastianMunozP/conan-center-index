@@ -1,4 +1,11 @@
 sources:
+  "2.57.6":
+    source:
+      url: "https://github.com/IntelRealSense/librealsense/archive/refs/tags/v2.57.6.tar.gz"
+      sha256: "4c5eeafe004422e564df4ba74cab0e89a4b32282d0e0d6c1e9b33382bb5ed767"
+    firmware:
+      - url: "https://librealsense.intel.com/Releases/RS4xx/FW/D4XX_FW_Image-5.17.0.10.bin"
+        sha256: "a7e10cf7b011929df2bfc6347d87471372621cc937c96cb529c3846f26b60f1c"
   "2.56.5":
     source:
       url: "https://github.com/IntelRealSense/librealsense/archive/refs/tags/v2.56.5.tar.gz"
