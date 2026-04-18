@@ -42,6 +42,9 @@ class LibrealsenseConan(ConanFile):
             del self.options.fPIC
         else:
             del self.options.rsusb_backend
+        if is_apple_os(self):
+            # Disable tools on macOS due to Security framework linking issues with libusb
+            self.options.tools = False
 
     def configure(self):
         if self.options.shared:
